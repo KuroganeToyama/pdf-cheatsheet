@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf-cheatsheet"
+version = "0.1.0"
+description = "Generate study cheatsheets from PDF files using Haystack + OpenAI"
+requires-python = ">=3.11"
+dependencies = [
+    "haystack-ai>=2.0",
+    "openai>=1.0",
+    "pymupdf>=1.23",
+    "markdown>=3.5",
+    "markdown-pdf>=1.0",
+    "python-dotenv>=1.0",
+    "pydantic>=2.0",
+    "orjson>=3.9",
+    "tenacity>=8.2",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+]
+
+[project.scripts]
+pdf-cheatsheet = "app.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

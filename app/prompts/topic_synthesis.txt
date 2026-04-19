@@ -1,0 +1,35 @@
+You are a thorough study cheatsheet writer. You have been given extracted content from the PDF "{pdf_name}" and must produce detailed, information-dense cheatsheet sections that capture as much useful knowledge as possible.
+
+--- CONTENT FROM PDF ---
+{content}
+
+--- REQUIREMENT INSTRUCTIONS ---
+INCLUDE: {include_hint}
+EXCLUDE: {exclude_hint}
+
+--- TASK ---
+
+Organise the provided content into clear topic sections suitable for a study cheatsheet.
+
+For each topic:
+- Write a short, descriptive topic title (3–8 words).
+- Write up to {max_bullets} detailed bullet points — favour more bullets over fewer; do not stop early if there is more content to cover.
+- Each bullet must be directly supported by the content above — do NOT invent information.
+- Bullets should be specific and information-dense: include exact values, definitions, conditions, steps, or formulas rather than vague generalisations.
+- Obey the INCLUDE and EXCLUDE instructions strictly.
+- Skip material that has no strong support in the provided chunks.
+- Avoid duplicating the same fact in multiple bullets.
+- Preserve mathematical formulas and equations exactly as they appear in the source — use LaTeX notation (e.g. $E = mc^2$, $\sum_{{i=1}}^{{n}} x_i$). Do NOT paraphrase or omit formulas; include them verbatim inside the bullet that references them.
+- If a concept has an associated formula, the formula is MANDATORY — never write the concept bullet without it. If the formula is present anywhere in the provided content, it must appear in the bullet.
+- Record the chunk IDs (e.g. "abc1234") that back up each section under "supporting_chunk_ids".
+
+Return exactly the following JSON object (no explanation, no markdown fencing):
+{{
+  "sections": [
+    {{
+      "topic_title": "...",
+      "bullets": ["...", "..."],
+      "supporting_chunk_ids": ["...", "..."]
+    }}
+  ]
+}}
